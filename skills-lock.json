@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "create-agentic-app": {
+      "source": "leonvanzyl/agentic-coding-starter-kit",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/create-agentic-app/SKILL.md",
+      "computedHash": "8590e3163b75ba4317f3b66f82a468c927ac2a1c5db4eaa262db732e93d20bf8"
+    }
+  }
+}
