@@ -1,11 +1,26 @@
 # WireCalc Pro — Product Requirements Document
 ## Android Electrician Calculator App
 
-**Version:** 1.0  
+**Version:** 1.1 (revised after critical review)  
 **Date:** 2026-06-13  
-**Status:** Ready for Development  
+**Status:** Draft — pending legal review (NEC content) and SME validation (formulas)  
 **Platform:** Android (API 26+ / Android 8.0+)  
-**Target Launch:** MVP in 30 days, v1.0 in 90 days
+**Target Launch:** Free MVP in ~8–10 weeks, then validate before adding paid tier
+
+---
+
+## Revision Note (v1.1)
+
+v1.0 of this PRD was over-scoped, over-confident, and over-monetized for a brand-new product. This revision corrects six issues raised in review:
+
+1. **MVP shrunk hard** — billing, PDF, panel schedule, estimating, NEC reference library, AI, cloud, and localization are removed from the MVP and deferred. MVP is a **free, offline calculator** only.
+2. **Pricing lowered for launch** — trust must precede price. Launch at free / $4.99–7.99 mo / $39.99–59.99 yr, and only after credibility is established. The $99/yr target is a *long-term* goal, not a launch price.
+3. **Market claims marked as goals, not forecasts** — the download/conversion/MRR numbers are aspirational targets contingent on a distribution plan that does not yet exist. They are not predictions.
+4. **NEC content treated as a legal risk, not a feature** — see §15. We compute from formulas and reproduce factual data + article *citations*; we do **not** reproduce NEC prose. This requires legal sign-off before launch.
+5. **Accuracy liability elevated to the #1 risk** — launch is gated on licensed-electrician/inspector validation of every formula, plus clear disclaimers.
+6. **Tone corrected** — this is **not** an empty market. ElectriCalc Pro, Electrical Calculations, Southwire, IDEAL Electrician's Sidekick, and newer entrants like ConduitLab already exist and already do voltage drop, conduit fill, offline, and PDF. The wedge is **narrower** than v1.0 claimed: a *fast, trustworthy, Android-native, offline field calculator with transparent step-by-step math* — not an all-in-one electrician business platform.
+
+The validation-first build sequence is in §11. Read that before the roadmap sections — the later phases (§12–13) are explicitly **unfunded until the free MVP earns trust**.
 
 ---
 
@@ -21,9 +36,9 @@
 8. [UI/UX Design System](#8-uiux-design-system)
 9. [Technical Architecture](#9-technical-architecture)
 10. [Monetization Strategy](#10-monetization-strategy)
-11. [MVP Scope (v0.1 — 30 days)](#11-mvp-scope-v01--30-days)
-12. [v1.0 Scope (90 days)](#12-v10-scope-90-days)
-13. [v2.0 Scope (180 days)](#13-v20-scope-180-days)
+11. [Build Sequence — Validation First](#11-build-sequence--validation-first)
+12. [Phase 2/3 Candidate Scope (deferred)](#12-phase-23-candidate-scope-deferred--unfunded-until-mvp-earns-trust)
+13. [Future Ideas (Phase 3+)](#13-future-ideas-phase-3--only-if-the-product-earns-the-right)
 14. [Success Metrics](#14-success-metrics)
 15. [Risk Register](#15-risk-register)
 16. [Competitive Positioning Matrix](#16-competitive-positioning-matrix)
@@ -32,15 +47,18 @@
 
 ## 1. Executive Summary
 
-**WireCalc Pro** is a professional Android electrician calculator app built Android-first — not an iOS port. It solves the #1 complaint in the category (apps that feel like iOS ports with layouts that don't fit, features that lag behind, and updates that break things) while fixing the seven documented calculation accuracy failures, the missing NEC derating stack, and the dark patterns around NEC code updates as paid IAP.
+**WireCalc Pro** is an Android-native electrician calculator app. This is **not an empty market** — ElectriCalc Pro, Electrical Calculations, Southwire, IDEAL Electrician's Sidekick, and newer entrants like ConduitLab already serve it. Demand is proven; the opportunity is execution.
 
-**The gap in one sentence:** Every paid Android electrician calculator uses a one-time purchase model ($15–$30), has a dated pre-2020 UI, charges extra for current NEC code editions, and is missing the conduit bending, box fill, derating stack, and panel schedule calculators that electricians use every single day.
+**The narrow wedge (one sentence):** A *fast, trustworthy, fully-offline, Android-native* field calculator that **shows its math step-by-step and cites the relevant code article** — beating the dated-UI one-time-purchase incumbents (ElectriCalc Pro, last updated 2023; Electrical Calc Elite at 3.5★) on usability and transparency, not on having more features than everyone.
 
-**WireCalc Pro wins on:** accuracy + completeness + modern Android-native UI + subscription (which funds ongoing NEC updates) + true offline-first + job costing layer that no competitor has.
+**What we are NOT claiming:** We are not "the only professional calculator" and we do not "win on every axis." Competitors already offer voltage drop, conduit fill, offline mode, and PDF export. Our bet is that *trustworthy results + clean Android UX + transparent formulas + outdoor readability* is enough to win a meaningful slice — if, and only if, the calculations are provably correct.
 
-**Monetization:** Freemium. Free tier with 6 core calculators (the daily-use tier). Pro subscription: $14.99/month or $99/year. NEC 2023/2026 tables always included free — no IAP shakedown on code updates. Pro unlocks: full 20-calculator set, panel schedule builder, job estimating/profit calculator, PDF export, history save, dark/outdoor themes.
+**Monetization (sequenced, not day-one):**
+- **Phase 1 — Free MVP:** 5–6 core calculators, no billing, no paywall. Goal is trust and reviews.
+- **Phase 2 — Cheap Pro (only after credibility):** monthly $4.99–7.99, annual $39.99–59.99. NEC-edition updates included free (the #1 competitor complaint).
+- **Phase 3 — Raise pricing toward $99/yr** only once ratings, review volume, and retention justify it.
 
-**Revenue model viability:** 760,000 licensed US electricians + apprentices. If 0.1% convert to Pro at $99/year = $75,240 ARR from initial US launch alone. 1% = $752,400. Comparable to ElectriCalc Pro at ~$29.99 OTP × ~4,900 installs = ~$147,000 total, but subscription compounds. Target: $10k MRR by month 6, $50k MRR by month 12.
+**Revenue framing (goals, not forecasts):** ~760,000 licensed US electricians + ~500k apprentices is the addressable pool. Any revenue model is contingent on a distribution plan (community seeding, trade-forum presence, ASO, possibly influencer/industry partnerships) that **does not yet exist**. The numbers in §14 are targets to aim at and measure against — not predictions, and not achievable on organic ASO alone.
 
 ---
 
@@ -140,7 +158,9 @@ From forum threads and reviews:
 > WireCalc Pro is the Android electrician calculator that a working electrician would actually design: accurate, offline, fast, readable in the sun, and honest about what it costs.
 
 ### Positioning Statement
-> For licensed electricians and electrical apprentices who need reliable NEC-compliant calculations on Android, WireCalc Pro is the only professional calculator app that is Android-native, always has current NEC tables, shows its math, and connects field calculations to job pricing — unlike ElectriCalc Pro (iOS port, 3 years stale) and Electrical Calc Elite (worst-rated paid app, charges extra for NEC 2023).
+> For licensed electricians and apprentices who need reliable, code-referenced calculations on Android, WireCalc Pro is a fast, fully-offline field calculator that shows its math and stays current — a cleaner, more transparent, Android-native alternative to dated one-time-purchase apps like ElectriCalc Pro (last updated 2023) and Electrical Calc Elite (3.5★, charges extra for the current code edition).
+
+*Note: this is a positioning claim about UX and transparency, not a claim of feature superiority. Several competitors match or exceed our calculator count. We compete on trust, speed, readability, and clarity of the math — not breadth.*
 
 ### Brand Attributes
 - **Accurate** — shows formulas, cites NEC articles, no black boxes
@@ -482,9 +502,9 @@ All calculators:
 
 ### S-03: Offline Mode Handling
 
-**Architecture:** All calculator data (NEC tables, formulas) bundled with the APK at install — zero network requests required for any calculation  
+**Architecture:** All calculator data (factual code values + formulas — see §15 legal note) bundled with the APK at install — zero network requests required for any calculation  
 **Indicator:** Persistent amber banner at bottom of screen if network unavailable: "Offline — all calculations working normally"  
-**NEC update check:** When online, silently check for NEC table updates (new code edition); display badge on Settings icon; never forced  
+**Update check:** When online, silently check for factual-data updates (new code edition); display badge on Settings icon; never forced  
 **Sync:** History saved locally; Pro users' history syncs to cloud when online (backup only — not required for function)
 
 ### S-04: PDF Export / Share (Pro)
@@ -507,16 +527,15 @@ All calculators:
 - **NEC Edition** — 2023 (default), 2020, 2017 (for jurisdictions on older cycles)
 - **About** — version, changelog, NEC table version, support link
 
-### S-06: Subscription / Paywall
+### S-06: Subscription / Paywall — **Phase 2 only (not in MVP)**
 
-**Free tier prompt:** When tapping a locked Pro calculator, show: bottom sheet with calculator name, what it does, Pro features list, and two buttons: [Start Free 7-Day Trial] [View Plans]  
-**Plans screen:** Two options displayed side by side:  
-- Monthly: $14.99/month  
-- Annual: $99/year ($8.25/month — saves 45%)  
-**Annual shown first** (higher LTV); "Most Popular" badge on annual  
-**Trial:** 7 days free, credit card required; cancel anytime; reminder notification at day 5  
-**No dark patterns:** Clear cancellation flow; cancel from Settings → Subscription; redirects to Play Store subscription management  
-**Restore purchases:** Button on plans screen for users who reinstall
+> The MVP has no paywall at all. This spec applies only once Pro is introduced, after the free tier earns ≥4.5★.
+
+**Free tier prompt:** When tapping a Pro-only calculator, show a bottom sheet: calculator name, what it does, Pro feature list, and [View Plans]. No countdown timers, no pre-checked trial traps.  
+**Plans screen:** Pricing per §10.1 Phase 2 (launch: ~$4.99–7.99/mo, ~$39.99–59.99/yr; optional lifetime). Annual shown first. Prices rise only as credibility grows (§10.1 Phase 3).  
+**Trial (if used):** Keep it honest — clear terms, easy cancel, reminder before any charge. Consider a *no-card* trial to maximize trust.  
+**No dark patterns:** Cancellation flow is one tap to Play subscription management.  
+**Restore purchases:** Button on the plans screen for reinstalls.
 
 ---
 
@@ -639,15 +658,15 @@ Layout:
 
 ### 8.8 Onboarding Flow
 
-**Screen 0 (immediate):** App opens → home screen with 6 free calculator cards visible, search bar active. No tutorial gate. No permission wall.
+**Screen 0 (immediate):** App opens → home screen with the core calculator cards visible, search bar active. No tutorial gate. No permission wall. No account.
 
 **First launch only:** Floating tooltip on voltage drop card: "Tap to calculate" — auto-dismisses after 4 seconds or first tap.
 
-**Permission requests:** Camera permission asked only when user first taps "Add company logo" in Settings → Profile. Location not required.
+**Permission requests:** None required for the MVP. (Camera, if ever needed for a logo feature, is requested only in context, later.)
 
-**Account:** Can use entire free tier indefinitely with no account. Account/Google Sign-In shown only when user first taps a Pro calculator or goes to Settings → Account.
+**Account:** None required, ever, for the free tier. (Account/Sign-In only appears in Phase 2 if a user chooses to subscribe.)
 
-**Pro conversion prompt:** After user has used any free calculator 3 times in a session (behavioral trigger), show a non-blocking chip above keyboard: "Unlock 14 more calculators — Try Pro free for 7 days." Dismiss is prominent; not a modal.
+**Pro conversion prompt:** **None in the MVP.** When Pro exists (Phase 2), the only prompt is the bottom sheet shown when a user taps a Pro-only calculator — no behavioral nags, no countdowns.
 
 ---
 
@@ -661,9 +680,9 @@ Layout:
 | Architecture | MVVM + Clean Architecture | Testable; separation of formula logic from UI |
 | Local DB | Room (SQLite) | Offline-first history and settings storage |
 | Formula engine | Pure Kotlin (no external library) | Offline, no network, fully testable |
-| NEC tables | Embedded JSON/SQLite in APK | Downloaded once at install; versioned; OTA update via CDN when online |
-| PDF generation | Android PdfDocument API | On-device; no internet; <2s generation |
-| Subscription | Google Play Billing Library v6 | In-app subscriptions; Play handles payment |
+| Code data | Embedded JSON/SQLite in APK | **Factual data only** (ampacity values, conductor areas, FLA values) + article-number citations — **never NEC prose**; see §15 legal risk; versioned; OTA update when online |
+| PDF generation (Phase 2) | Android PdfDocument API | On-device; no internet; <2s generation |
+| Subscription (Phase 2) | Google Play Billing Library v6+ | In-app subscriptions; Play handles payment; **not in MVP** |
 | Crash reporting | Firebase Crashlytics | Proactive bug detection post-launch |
 | Analytics | Firebase Analytics (opt-out in settings) | Usage pattern data; privacy-respecting |
 | CI/CD | GitHub Actions | Automated build and test on each PR |
@@ -757,41 +776,54 @@ Test suite must pass 100% before every release. Formula regressions are release 
 
 ## 10. Monetization Strategy
 
-### 10.1 Model: Freemium with Subscription
+> **Sequencing principle: earn trust before charging.** A brand-new, unknown app charging $99/year will be rejected by skeptical tradespeople who have been burned by inaccurate apps. Pricing is introduced in phases, each gated on the prior phase's evidence.
 
-**Free forever:** 6 Tier-1 calculators (the daily-use set: Voltage Drop, Wire Sizing, Conduit Fill, Ohm's Law, Conduit Bending, Box Fill) + NEC 2023 tables embedded.
+### 10.1 Phased Model
 
-**Pro subscription unlocks:** All 14 additional calculators, panel schedule builder, job estimating suite, unlimited history, PDF export, dark/outdoor themes (free tier: light only), cloud backup.
+**Phase 1 — Free MVP (launch):**
+- 5–6 core calculators, fully offline, no billing SDK, no paywall, no ads.
+- Goal: downloads, reviews, and proof that the math is correct. No revenue yet — this is the trust-building phase.
 
-**Pricing:**
-| Plan | Price | Savings vs. Monthly |
-|------|-------|---------------------|
-| Monthly | $14.99/month | — |
-| Annual | $99/year ($8.25/month) | 45% |
+**Phase 2 — Cheap Pro (only after ~4.5★ with meaningful review volume and validated accuracy):**
+- Free tier keeps the core calculators forever.
+- Pro adds the heavier calculators + PDF export + history depth.
 
-**Why subscription beats one-time:** Subscription funds ongoing NEC cycle updates (new edition every 3 years), new calculators, and Android OS compatibility maintenance. The core user complaint about competitors is abandonment after OTP — subscription aligns developer incentive with continued quality.
+| Plan | Launch Pro Price | Notes |
+|------|------------------|-------|
+| Monthly | **$4.99–7.99/month** | Low enough that an employed electrician doesn't think twice |
+| Annual | **$39.99–59.99/year** | Anchored well below incumbents; room to raise later |
+| (Optional) Lifetime | ~$59.99 one-time | Hedge against subscription backlash; test demand |
 
-**Competitive price anchor:** Electrical Calc Elite = $19.99 OTP + extra for NEC 2023 IAP ≈ $30+ total, gets no more updates. WireCalc Pro Annual = $99/year = full product + annual NEC updates + new calculators + support. Framed against "a few circuit calls pay for a year of this app."
+**Phase 3 — Raise toward $99/year** only once ratings, review count, retention, and word-of-mouth justify a premium price. This is a *future* target, not a launch price.
 
-### 10.2 Conversion Strategy
+**Why subscription (eventually) beats one-time:** It funds ongoing code-cycle updates (new edition every 3 years), new calculators, and Android OS maintenance. The core complaint about competitors is abandonment after a one-time purchase — recurring revenue aligns the developer's incentive with continued accuracy and updates. But this argument only lands *after* users trust the app, so it is a Phase 2/3 message, not a Phase 1 one.
+
+**Competitive price context:** Electrical Calc Elite ≈ $19.99 + IAP for the current code edition. Launching cheaper than the incumbents (not more expensive) lowers the trial barrier for an unproven app; price can rise as credibility compounds.
+
+### 10.2 Conversion Strategy (Phase 2+ only — not in the free MVP)
+
+The MVP has **no paywall and no conversion prompts**. Once Pro exists, conversion is gentle and trust-preserving:
 
 | Trigger | Action |
 |---------|--------|
-| User taps Pro calculator | Bottom sheet: what it does + Trial CTA |
-| 3 uses of free calculators in one session | Non-blocking chip: "Try Pro free" |
-| User exports (taps share on result) | "Export to PDF is Pro — 7-day free trial" |
-| Day 7, 14, 30 of active use | Push notification: "You've run 47 calculations — unlock the full set" |
-| Organic review prompt (after 10 calculations, positive session) | "Enjoying WireCalc Pro?" → 5-star prompt |
+| User taps a Pro-only calculator | Bottom sheet: what it does + price (no dark-pattern timers) |
+| Organic review prompt (after ~10 successful calculations, positive session, no recent errors) | "Enjoying WireCalc Pro?" → Play rating prompt |
 
-### 10.3 LTV Projections
+Explicitly avoided: aggressive interstitials, "you've run 47 calculations" nags, and trial-by-default credit-card traps. The audience punishes these in reviews.
 
-| Scenario | Pro Users | ARR |
-|----------|-----------|-----|
-| Conservative (0.5% of 20k downloads @ month 6) | 100 | $9,900 |
-| Target (2% of 50k downloads @ month 12) | 1,000 | $99,000 |
-| Growth (5% of 200k downloads @ month 18) | 10,000 | $990,000 |
+### 10.3 Revenue Targets — Goals, Not Forecasts
 
-**Churn target:** <5% monthly (professional tools have lower churn than consumer apps — the tool becomes part of daily workflow)
+These are **aspirational targets to measure against**, each contingent on (a) proven calculation accuracy, (b) a real distribution plan beyond organic ASO, and (c) Pro launching only after the free tier earns ratings. They are not predictions.
+
+| Scenario | Assumption | Illustrative ARR |
+|----------|-----------|------------------|
+| Floor | A few hundred Pro users at $40–60/yr | ~$10–20k |
+| Goal (12–18 mo, with distribution) | ~1,000 Pro users at $50/yr | ~$50k |
+| Stretch (only if breakout + price raised) | several thousand Pro users | $100k+ |
+
+**Reality check:** Without paid marketing, trade-community trust, or industry/influencer partnerships, organic ASO alone is unlikely to reach even the "Goal" row. Distribution is the unsolved problem, not the product.
+
+**Churn target (Phase 2+):** <5% monthly — *if* the tool becomes part of daily workflow. Unproven until measured.
 
 ### 10.4 ASO Strategy
 
@@ -804,91 +836,90 @@ Test suite must pass 100% before every release. Formula regressions are release 
 
 ---
 
-## 11. MVP Scope (v0.1 — 30 days)
+## 11. Build Sequence — Validation First
 
-### What ships in MVP
+The product is built in three gated phases. **Each phase must pass its gate before the next is funded or started.** This replaces the unrealistic "everything in 30 days" plan.
 
-**6 Free Calculators:**
+### Phase 1 — Free MVP (~8–10 weeks, realistic for a solo dev building the engine from scratch)
+
+> If a calculation engine already exists and is validated, this compresses. From zero, 8–10 weeks is the honest estimate for *correct, tested* calculators plus a clean UI.
+
+**5–6 core calculators (the daily-use set):**
 - F-01: Voltage Drop (single + three phase)
 - F-02: Wire / Conductor Sizing with derating stack
-- F-03: Conduit Fill (all conduit types)
-- F-04: Ohm's Law / Power Wheel
-- F-05: Conduit Bending (all 4 bend types)
-- F-06: Box Fill (NEC 314.16)
+- F-03: Conduit Fill
+- F-04: Box Fill (NEC 314.16)
+- F-05: Ohm's Law / Power Wheel
+- F-06: Conduit Bending *(include if time allows; otherwise first fast-follow)*
 
-**App Shell:**
-- Home grid (calculator cards + search bar)
-- Bottom navigation (4 tabs; History and Reference show "coming soon" placeholder in MVP)
-- Settings (theme selection, unit preference, NEC edition)
+**App shell (minimal):**
+- Home grid (calculator cards + search)
+- Calculation History (local, last ~20)
+- Settings (theme + unit preference)
 - Three themes (Light, Dark, Outdoor High-Contrast)
 - Custom number pad (72×72dp)
-- Calculation History (last 20 results, free tier)
-- NEC 2023 tables embedded
-- Offline-first (100%)
-- Android-native (Jetpack Compose)
+- Offline-first (100%) — Android-native (Jetpack Compose)
+- Step-by-step formula display + article citation on every result
 
-**Subscription:**
-- Google Play Billing integration
-- Paywall UI for Pro calculator cards
-- 7-day free trial
-- Monthly ($14.99) and Annual ($99) plans
+**Explicitly NOT in the MVP** (all deferred to Phase 2+):
+- ❌ Billing / subscription / paywall (no Play Billing SDK at all)
+- ❌ PDF export
+- ❌ Panel schedule builder
+- ❌ Job estimating / labor / profit calculators
+- ❌ Full code reference library
+- ❌ AI / photo features
+- ❌ Cloud backup / accounts
+- ❌ Spanish localization
+- ❌ Tablet-optimized layout (usable, not optimized)
+- ❌ Ads
 
-**What does NOT ship in MVP:**
-- PDF export
-- 14 Pro calculators (paywall cards shown, purchase enabled, calculator comes v1.0)
-- Panel schedule builder
-- NEC reference library
-- Job estimating
-- Cloud backup
-- Tablet-optimized layout (phone-first; tablet is usable but not optimized)
+**Phase 1 Gate (Definition of Done):**
+- [ ] **Every formula validated by a licensed electrician or electrical inspector** (sign-off documented) — this gates launch
+- [ ] All core calculators pass a 100% unit-test suite, including regression tests for the documented competitor inaccuracies
+- [ ] Legal sign-off that embedded data is factual/citation-only and reproduces no NEC prose (see §15)
+- [ ] All calculators work in airplane mode
+- [ ] Touch targets ≥ 72×72dp; text ≥ 7:1 contrast in all themes (verified on 2+ real devices)
+- [ ] Cold start < 1.5s on a mid-range device
+- [ ] Disclaimer shown on first run and accessible in Settings (see §15)
+- [ ] Crash-free rate > 99.5%
 
-### MVP Definition of Done
-- [ ] All 6 calculators produce correct results for all test cases (100% formula test pass)
-- [ ] The 6 documented competitor inaccuracies are verified correct in WireCalc Pro
-- [ ] All 6 calculators work in airplane mode (no internet)
-- [ ] All touch targets ≥ 72×72dp (verified on Samsung Galaxy S21 and Pixel 6)
-- [ ] All text passes 7:1 contrast ratio in all 3 themes
-- [ ] Cold start < 1.5s on mid-range device (Snapdragon 720G equivalent)
-- [ ] Google Play Billing integration: monthly + annual subscription, 7-day trial, restore
-- [ ] Crash-free rate > 99.5% on Firebase Crashlytics
-- [ ] Submitted to Google Play internal testing
+### Phase 2 — Validate with real users (before writing any billing code)
+
+- [ ] Recruit **20–50 electricians / apprentices** (trade forums, r/electricians, local IBEW, apprenticeship schools) for closed testing
+- [ ] Collect: are results trusted? what's missing? would they pay, and how much?
+- [ ] Fix accuracy/UX issues surfaced; re-validate any formula changes with the SME
+- [ ] Reach **~4.5★ with meaningful review volume** on public Play release before introducing any paid tier
+- [ ] **Gate to monetize:** only after the above, add cheap Pro (§10.1 Phase 2 pricing) with the heavier calculators + PDF export
+
+### Phase 3 — Expand and (carefully) raise price
+
+Only after Phase 2 proves trust and retention. Adds the remaining professional calculators, code reference library, tablet layout, localization, and gradual price increases toward the long-term target. Detailed candidate scope below.
 
 ---
 
-## 12. v1.0 Scope (90 days)
+## 12. Phase 2/3 Candidate Scope (deferred — unfunded until MVP earns trust)
 
-Builds on MVP. All Pro calculators ship. App shell completes.
+> These are **candidates**, prioritized by what testers ask for — not a committed roadmap. Build the ones users actually request.
 
-**New calculators (Pro, all 14):**
-P-01 through P-14 (Three-Phase Power, Residential Load, Commercial Load, Panel Schedule, Motor Circuit, Branch Circuit, EGC Sizing, Transformer, Short Circuit, Power Factor Correction, Solar PV, Job Estimating, Labor Hours, Profit Margin)
+**Additional calculators (Pro):**
+Three-Phase Power, Residential Load (NEC 220), Commercial Load, Panel Schedule, Motor Circuit (NEC 430), Branch Circuit, EGC Sizing, Transformer, Short Circuit, Power Factor Correction, Solar PV, Job Estimating, Labor Hours, Profit Margin.
 
 **App shell additions:**
-- PDF export for all calculators (on-device, <2s)
-- NEC Reference library (all Ref-01 through Ref-10, searchable, offline)
-- History: unlimited (Pro), last 50 (free)
-- Favorites: pin calculators to top of grid
-- Calculator cards: recently used row
-- Cloud backup for Pro history
-- Tablet layout optimization (3-column grid, landscape support)
-- Localization: Spanish (large US electrician demographic)
-- Push notifications: conversion nudges, NEC update alerts
+- PDF export (on-device, <2s)
+- Code reference quick-lookup (factual tables + citations only — no NEC prose; see §15)
+- History depth + favorites + recently-used
+- Optional cloud backup for paid users
+- Tablet / landscape layout
+- Spanish localization
+- NEC-edition OTA data updates
 
-**v1.0 Definition of Done:**
-- [ ] All 20 calculators passing full test suite
-- [ ] Panel Schedule PDF renders correctly on 5 test panel configs
-- [ ] Residential load calc matches NEC 220 example calculations
-- [ ] PDF export works in airplane mode on all 20 calculators
-- [ ] NEC reference library loads in <500ms on cold start
-- [ ] Tablet layout tested on 10" and 12" Samsung Galaxy Tab
-- [ ] Spanish localization complete
-- [ ] Play Store: public launch (production)
-- [ ] ASO: screenshots, short description, long description, category set
+**Gates that still apply:** every new calculator passes SME validation + full test suite before it ships. Accuracy never trades against speed of shipping.
 
 ---
 
-## 13. v2.0 Scope (180 days)
+## 13. Future Ideas (Phase 3+ — only if the product earns the right)
 
-**Additions based on early user feedback:**
+**Speculative; revisit only after a profitable, trusted core exists:**
 - AI-assisted calculation: describe the job in natural language → app fills inputs
 - Photo-to-panel: photograph a panel → AI reads breaker labels + populates panel schedule (camera + ML)
 - Material pricing integration: connect calculated material quantities to live supplier pricing
@@ -902,97 +933,102 @@ P-01 through P-14 (Three-Phase Power, Residential Load, Commercial Load, Panel S
 
 ## 14. Success Metrics
 
-### Acquisition
-| Metric | Month 1 | Month 3 | Month 6 | Month 12 |
-|--------|---------|---------|---------|----------|
-| Total downloads | 1,000 | 10,000 | 30,000 | 100,000 |
-| Play Store rating | ≥4.5★ | ≥4.6★ | ≥4.7★ | ≥4.7★ |
-| Rating count | 50 | 500 | 2,000 | 8,000 |
-| Organic (ASO) % | 60% | 70% | 75% | 80% |
+> **The only metric that matters in Phase 1 is trust.** Quality and rating gates below are real targets. The acquisition/revenue numbers are *directional goals contingent on a distribution plan that does not yet exist* — track them, but do not treat them as a plan.
 
-### Activation
+### Phase 1 — Trust & Quality (the real launch gate; these are hard targets)
 | Metric | Target |
 |--------|--------|
-| Users who run ≥1 calculation on day 1 | ≥80% |
-| Users who run ≥5 calculations in first week | ≥50% |
-| Trial starts / total downloads | ≥15% |
-| Trial → paid conversion | ≥30% |
-
-### Retention
-| Metric | Target |
-|--------|--------|
-| Day 7 retention | ≥45% |
-| Day 30 retention | ≥30% |
-| Monthly Pro churn | <5% |
-| Annual plan as % of Pro subs | ≥50% |
-
-### Revenue
-| Metric | Month 6 | Month 12 |
-|--------|---------|---------|
-| MRR | $5,000 | $25,000 |
-| ARR | $60,000 | $300,000 |
-| Pro subscribers | 350 | 1,750 |
-| ARPU (monthly) | $12.50 (mix of monthly/annual) | $14.00 |
-
-### Quality
-| Metric | Target |
-|--------|--------|
+| Calculation accuracy failures in production | **0** (any inaccuracy is a P0; pull the release if found) |
+| Formulas validated by licensed SME before launch | **100%** |
 | Crash-free rate | ≥99.5% |
-| ANR (App Not Responding) rate | <0.5% |
-| Calculation accuracy failures | 0 (any inaccuracy is P0 bug) |
-| Average app start time | <1.5s (cold) |
-| 1-star reviews mentioning calculation errors | 0 |
+| ANR rate | <0.5% |
+| Cold start | <1.5s |
+| Play Store rating before introducing paid tier | **≥4.5★ with meaningful review count** |
+| 1-star reviews mentioning a wrong result | **0** |
+
+### Phase 2 — Engagement (measure before betting on revenue)
+| Metric | Target | Note |
+|--------|--------|------|
+| Users who run ≥1 calculation on day 1 | ≥70% | activation |
+| Day 7 retention | ≥30% | unproven; measure, don't assume |
+| Day 30 retention | ≥20% | tools retain better than consumer apps, but verify |
+| Testers who say they'd pay for Pro | qualitative | from the 20–50 user panel |
+
+### Aspirational growth goals (NOT forecasts — require distribution to be solved)
+| Metric | 6 mo | 12 mo |
+|--------|------|-------|
+| Downloads | *goal* ~5–10k | *goal* ~20–40k |
+| Pro subscribers (Phase 2+) | low hundreds | ~1,000 |
+| ARR | ~$10–20k | ~$50k |
+
+These intentionally replace v1.0's 100k-download / $300k-ARR figures, which assumed an organic-ASO growth curve that does not happen for unknown trade apps without seeding, partnerships, or paid acquisition.
 
 ---
 
 ## 15. Risk Register
 
+> The top two risks are **business-existential** and gate launch. Everything else is secondary.
+
+### 🔴 Risk #1 — Calculation accuracy / liability (the biggest business risk)
+A single wrong wire size, box-fill, or derating output will (a) get the app destroyed in reviews and (b) potentially expose the developer to liability if an electrician relied on it. **Mitigation (all required before any public launch):**
+- Every formula validated and signed off by a **licensed electrician or electrical inspector** — documented, not informal.
+- 100% unit-test coverage of formulas, including regression tests for the documented competitor errors.
+- Prominent, unavoidable **disclaimer** on first run and in Settings: *results are an aid, not a substitute for professional judgment; the user is responsible for verifying against the adopted code and the authority having jurisdiction.*
+- Any accuracy bug found in production is a P0 — pull the release.
+- Show the formula and the source article on every result so users can self-verify.
+
+### 🔴 Risk #2 — NEC content is NFPA intellectual property (legal risk, must clear before launch)
+The NEC is published by NFPA and is **copyrighted**. NFPA licenses/sells access (e.g., NFPA LiNK) and protects the code text. The legal line is nuanced and **not for us to decide unilaterally — it needs a real IP attorney**:
+- **Generally safe:** computing results from **formulas** (math/physics, not copyrightable), reproducing **factual data** (ampacity values, conductor cross-sections, motor FLA — facts aren't copyrightable), and **citing article numbers** ("per NEC 310.16").
+- **Risky / likely infringing:** reproducing **NEC prose**, the verbatim text of code sections, or the creative selection/arrangement/annotations of NFPA's published tables.
+- **Unsettled:** how far *Veeck v. SBCCI* and *ASTM v. Public.Resource.Org* extend to a commercial app once a code edition is adopted into law by a jurisdiction. Do **not** rely on this without counsel.
+- **Mitigation:** design the data layer to store only computed-from-formula logic + factual values + citations; **never ship NEC prose**. Obtain written legal sign-off (§11 Phase 1 gate). If a code-text reference feature is ever wanted, license it from NFPA rather than scraping it.
+
+### Other risks
 | Risk | Probability | Impact | Mitigation |
 |------|-------------|--------|------------|
-| Calculation inaccuracy published in a 1-star review | Medium | Very High | Full NEC-verified test suite; regression tests for all 6 competitor errors; independent SME review before launch |
-| NEC 2026 edition released post-launch | Certain | Medium | OTA table update system built in from day 1; subscription funding covers update cost |
-| Google Play policy change affecting subscription model | Low | High | Follow Play Billing guidelines strictly; no grey-area practices |
-| ElectriCalc Pro or Calculated Industries releases updated Android app | Low | Medium | Our UX and feature depth moat; subscription model vs. their OTP creates ongoing value gap |
-| Subscription backlash (users prefer OTP) | Medium | Medium | Communicate NEC-update value prop clearly; offer 7-day trial; consider lifetime purchase option at $69.99 in v1.1 if feedback demands |
-| Android fragmentation (layout breaks on obscure devices) | Medium | Medium | Test matrix: Samsung Galaxy S series, A series, Pixel 6/7/8, OnePlus; Espresso UI tests |
-| Competitor clones our conduit bending calculator | High | Low | Speed of execution + subscription revenue compounds; build brand moat via community |
-| Formula SME review bottleneck delays launch | Medium | Medium | Begin SME engagement (IBEW-member consultant) in parallel with development; pay for review |
+| New code edition (e.g., NEC 2026) released | Certain | Medium | OTA factual-data update; re-validate changed values with SME |
+| Subscription backlash (users prefer one-time) | Medium | Medium | Launch *free* first; when paid, keep it cheap; offer a lifetime option to test demand |
+| Distribution never gets solved (no organic growth) | **High** | High | Treat distribution as the core unsolved problem; seed trade forums / r/electricians / apprenticeship schools; consider micro-influencer/IBEW partnerships; don't assume ASO alone |
+| Incumbent (Calculated Industries, etc.) ships a modern Android app | Low–Med | Medium | Compete on UX, transparency, and price; move faster; build community trust |
+| Android fragmentation (layout breaks) | Medium | Medium | Test matrix: Samsung S/A series, Pixel 6–8, OnePlus; Compose UI tests |
+| SME review bottleneck delays launch | Medium | Medium | Engage the SME *in parallel* with development; budget to pay for their time |
+| Play policy change affecting billing | Low | Medium | Only relevant in Phase 2; follow Play Billing rules strictly |
 
 ---
 
 ## 16. Competitive Positioning Matrix
 
-|  | WireCalc Pro | ElectriCalc Pro | Electrical Calc Elite | Electrical Calculations | Electrodoc |
-|--|--|--|--|--|--|
-| **Android-native UI** | ✅ | ❌ (iOS port) | ❌ (iOS port) | Partial | ✅ |
-| **NEC 2023 included free** | ✅ | ✅ (last updated 2023) | ❌ (IAP) | Partial | ❌ (not NEC) |
-| **NEC 2026 update path** | ✅ (OTA, subscription) | ❌ (dead) | IAP | ❌ | N/A |
-| **Voltage drop** | ✅ | ✅ | ✅ | ✅ | ❌ |
-| **Derating stack** | ✅ | Partial | Partial | Partial | ❌ |
-| **Conduit bending** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Box fill** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Panel schedule** | ✅ (Pro) | ❌ | ❌ | ❌ | ❌ |
-| **Job costing** | ✅ (Pro) | ❌ | ❌ | ❌ | ❌ |
-| **Step-by-step formulas** | ✅ | ❌ | ❌ | Partial | ❌ |
-| **PDF export** | ✅ (Pro) | ❌ | ❌ | ✅ | ❌ |
-| **Dark + outdoor mode** | ✅ (3 themes) | ❌ | ❌ | ❌ | Partial |
-| **History / favorites** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Offline (100%)** | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **Subscription model** | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Price** | Free / $99/yr | $29.99 OTP | $19.99 OTP + IAP | Free + IAP | Free / $4.99 |
-| **Play Store rating** | Target 4.7★ | 4.7★ | **3.5★** | 4.5★ | 4.6★ |
-| **Actively maintained** | ✅ | ❌ (2023) | Marginal | ✅ | ✅ |
+> Honest read: competitors already do the fundamentals. The matrix shows where we *plan* to differentiate, not where we've "won." "WireCalc Pro" columns marked *(planned)* are unbuilt and unproven. Several incumbents match us on offline, voltage drop, conduit fill, and PDF.
 
-**WireCalc Pro wins on every axis that matters to a working electrician:** accuracy, completeness, Android-first UX, honest pricing, and sustainable maintenance model.
+|  | WireCalc Pro *(planned)* | ElectriCalc Pro | Electrical Calc Elite | Electrical Calculations | IDEAL Sidekick / ConduitLab |
+|--|--|--|--|--|--|
+| Android-native UI | ✅ goal | ❌ (iOS port) | ❌ (iOS port) | Partial | Varies |
+| Current code edition included | ✅ goal | last updated 2023 | ❌ (IAP) | Partial | Varies |
+| Voltage drop | planned | ✅ | ✅ | ✅ | ✅ (common) |
+| Conduit fill | planned | ✅ | ✅ | ✅ | ✅ (ConduitLab's focus) |
+| Derating stack (temp × fill) | planned | Partial | Partial | Partial | Varies |
+| Conduit bending | planned | ❌ | ❌ | ❌ | Some |
+| Box fill | planned | ❌ | ❌ | ❌ | Some |
+| **Step-by-step formula + citation** | **planned (key wedge)** | ❌ | ❌ | Partial | Mostly ❌ |
+| **Outdoor high-contrast mode** | **planned (key wedge)** | ❌ | ❌ | ❌ | ❌ |
+| History / favorites | planned | ❌ | ❌ | ❌ | Varies |
+| PDF export | Phase 2 | ❌ | ❌ | ✅ | Some |
+| Offline (100%) | planned | ✅ | ✅ | ✅ | Usually |
+| Price | Free → cheap Pro | $29.99 OTP | $19.99 OTP + IAP | Free + IAP | Free / cheap |
+| Play Store rating | unproven | 4.7★ | **3.5★** | 4.5★ | Varies |
+| Actively maintained | TBD | ❌ (2023) | Marginal | ✅ | Varies |
+
+**The realistic wedge (not "every axis"):** Android-native UX + transparent step-by-step math with code citations + genuine outdoor readability + trustworthy, validated results + fair launch pricing. That's a *defensible slice* against dated incumbents — **if** execution and accuracy deliver. It is not a claim of feature dominance.
 
 ---
 
-*End of PRD — WireCalc Pro v1.0*
+*End of PRD — WireCalc Pro v1.1 (revised for realism)*
 
-**Next steps:**
-1. SME review of all NEC formulas (IBEW-member electrician or electrical inspector)
-2. Design: wireframes + Figma prototype for MVP screens
-3. Development: scaffold Compose project, implement formula engine, NEC table loader
-4. Alpha: internal test with 5–10 working electricians
-5. Beta: Google Play internal/closed testing with 50 electricians
-6. Launch: Google Play production with ASO-optimized listing
+**Honest next steps (in order):**
+1. **Engage a licensed-electrician/inspector SME** and an **IP attorney** (NEC content) — both gate launch.
+2. Build and validate the **formula engine** first (the hard part); everything else is UI around it.
+3. Build the **free MVP** (5–6 calculators, offline, no billing) — ~8–10 weeks from scratch.
+4. **Closed test with 20–50 electricians/apprentices**; fix accuracy/UX; reach ≥4.5★.
+5. Only then: add a **cheap Pro tier** and the heavier calculators users actually asked for.
+6. Treat **distribution as the real unsolved problem** — plan trade-community seeding and partnerships before expecting growth.
